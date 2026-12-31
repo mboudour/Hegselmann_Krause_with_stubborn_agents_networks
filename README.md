@@ -68,3 +68,14 @@ These were used while developing the results and are not cited for numbers in th
 | `hk_stress.py` | perturbations along negative eigenvectors next to a stubborn agent at distance σ |
 | `hk_balanced_2d.py` | time-budgeted search for balanced configurations in d = 2; superseded by `hk_certify_2d.py` |
 | `hk_square_2d.py` | an agent at the centre of four stubborn agents at distance σ |
+
+## Stopping rules and a check of a published study
+
+`hk_audit_glass2021.py` reruns the design of Glass and Glass (2021), *Social Influence of Competing Groups and Leaders in Opinion Dynamics*, Computational Economics 58(3), doi:10.1007/s10614-020-10049-7: HK dynamics on a complete population of 200 regular agents with two stubborn groups (opinions 1 and 0, group sizes as averaging weights). Each run is stopped by their rule (no opinion changes by more than 1e-5 in one step) and the followers (agents within 1e-3 of a group's opinion) are counted; the run is then continued until the exact stopping test certifies the final interaction pattern, and the followers are counted again at the exact limit.
+
+- `simulations/audit/glass_audit_summary.csv`: Figure 1 design, group sizes 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 100, 200, confidence bounds 0.2, 0.3, 0.4, 0.5, 200 runs per cell (156,800 runs).
+- `simulations/audit/glass_fig3_lines.csv`: Figure 3 lines at confidence bound 0.5, 1,000 runs per point.
+- `hk_audit_figure.py` draws `simulations/audit/fig_glass_audit.png` from the summary.
+- `hk_worst_case.py` checks the construction showing that no tolerance and no fixed horizon is safe in general.
+
+Run `python hk_audit_glass2021.py`, then `python hk_audit_figure.py` (about 10 minutes in all on a laptop).
