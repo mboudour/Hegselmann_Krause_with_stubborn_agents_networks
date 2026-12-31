@@ -2,7 +2,7 @@
 
 Reads simulations/audit/glass_audit_summary.csv (written by hk_audit_glass2021.py) and writes
 simulations/audit/fig_glass_audit.png: mean followers of group one under the tolerance rule (a)
-and at the exact limit (b), and the number of runs whose follower count changes (c).
+and at the candidate limit (b), and the number of runs whose follower count changes (c).
 """
 import numpy as np
 import pandas as pd
@@ -25,7 +25,7 @@ def mat(col):
     return M
 
 panels = [(mat("f1_stop"), "Tolerance rule", "viridis"),
-          (mat("f1_lim"), "Exact limit", "viridis"),
+          (mat("f1_lim"), "Candidate limit", "viridis"),
           (mat("runs_count_changed"), "Runs with a changed count", "magma_r")]
 fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.9), layout="constrained")
 labs = [str(s) for s in S]
