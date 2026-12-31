@@ -33,6 +33,23 @@ Run each script from the repository root, e.g. `python3 hk_examples.py`. Several
 | Table 2, row 6 (Lemma 5.8 identity, d = 2) | `hk_local_identity.py` | |
 | Table 2, row 7 (balanced limits, d = 2, with freezing certificates) | `hk_certify_2d.py` | about 4 minutes; writes `hk_certificates_2d.json` |
 
+## Simulation experiments
+
+`hk_simulations.py` runs the factorial experiment on networks with n = 200 agents and mean degree about 8: three network models (Erdős–Rényi, redrawn until connected; Watts–Strogatz with rewiring probability 0.1; Barabási–Albert with 4 links per new node), confidence bounds σ ∈ {0.1, 0.2, 0.3}, 0, 5, 10 or 20 % stubborn agents placed at the highest-degree nodes or at random nodes, half of them at opinion 0 and half at 1, regular opinions uniform on [0, 1], and seeds 1–100 for every setting (6,300 runs; about 2 minutes on two cores).
+
+```
+python3 hk_simulations.py --out simulations --runs 100 --workers 2
+python3 hk_simulation_figures.py --summary simulations/hk_sim_summary.csv --out simulations
+```
+
+Each run stops when freezing of the interaction graph is certified: every 10 steps the script computes the limit `y` of the affine piece in use (harmonic extensions of the stubborn opinions on trapped components, closed-degree-weighted means on free components) and checks that the pattern of `y` is the current pattern and that every edge length at `y` differs from σ by more than twice the sup distance between the current state and `y`. The freezing time is the last step at which the interaction graph changed. After certification each run continues for 500 steps to check that the pattern stays fixed and the distance to `y` does not grow.
+
+| File | Contents |
+|---|---|
+| `simulations/hk_sim_runs.csv` | one row per run: setting, seed, freezing time, steps run, number of groups (components of the frozen interaction graph among regular agents), share of regular agents in trapped components, number of distinct limit opinions, standard deviation of the regular limit opinions, certificate margin, result of the 500-step check |
+| `simulations/hk_sim_summary.csv` | means per setting with 95 % percentile-bootstrap intervals (2,000 resamples, seed 0) |
+| `simulations/fig_freezing_time.png`, `fig_groups.png`, `fig_spread.png` | the three figures of the simulation section |
+
 ## Certificate data
 
 `hk_certificates_2d.json` contains one record for each of the 144 runs of `hk_certify_2d.py`: the graph, the stubborn set, the final time `T`, the time of the last observed change, the exact state `x_T`, the fixed point `y` of the affine piece in use at time `T`, the bound `rbar` (an upper bound for max_i ‖x_i(T) − y_i‖), the state and squared length at `y` of every edge, whether the invariance certificate holds, and whether the candidate limit `y` has a critical edge. All numbers are exact rationals written as strings.
